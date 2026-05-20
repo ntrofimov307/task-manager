@@ -3,29 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task Manager</title>
+    <title>Task Manager Pro - Trello like</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>📋 Менеджер задач</h1>
-        
-        <div class="add-task">
-            <input type="text" id="taskInput" placeholder="Введите новую задачу...">
-            <button id="addBtn">Добавить</button>
+    <div class="app-container">
+        <header class="header">
+            <h1>📋 Task Manager Pro</h1>
+            <div class="header-controls">
+                <button id="addBoardBtn" class="btn-primary">+ Добавить доску</button>
+                <button id="exportDataBtn" class="btn-secondary">📥 Экспорт</button>
+                <button id="importDataBtn" class="btn-secondary">📤 Импорт</button>
+                <button id="clearAllBtn" class="btn-danger">🗑 Очистить всё</button>
+            </div>
+        </header>
+
+        <div id="boardsContainer" class="boards-container"></div>
+
+        <!-- Модальное окно для задачи -->
+        <div id="taskModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 id="modalTitle">Добавить задачу</h2>
+                <input type="text" id="taskTitle" placeholder="Название задачи" class="modal-input">
+                <textarea id="taskDesc" placeholder="Описание задачи..." class="modal-textarea"></textarea>
+                <select id="taskPriority" class="modal-select">
+                    <option value="low">🟢 Низкий приоритет</option>
+                    <option value="medium" selected>🟡 Средний приоритет</option>
+                    <option value="high">🔴 Высокий приоритет</option>
+                </select>
+                <input type="date" id="taskDueDate" class="modal-input">
+                <div class="modal-buttons">
+                    <button id="saveTaskBtn" class="btn-primary">Сохранить</button>
+                    <button id="cancelTaskBtn" class="btn-secondary">Отмена</button>
+                </div>
+            </div>
         </div>
 
-        <div class="filters">
-            <button class="filter active" data-filter="all">Все</button>
-            <button class="filter" data-filter="active">Активные</button>
-            <button class="filter" data-filter="completed">Выполненные</button>
-        </div>
-
-        <ul id="taskList"></ul>
-        
-        <div class="stats">
-            <span id="taskCount">0 задач</span>
-            <button id="clearCompleted">Очистить выполненные</button>
+        <!-- Модальное окно для доски -->
+        <div id="boardModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Добавить доску</h2>
+                <input type="text" id="boardTitle" placeholder="Название доски" class="modal-input">
+                <div class="modal-buttons">
+                    <button id="saveBoardBtn" class="btn-primary">Создать</button>
+                    <button id="cancelBoardBtn" class="btn-secondary">Отмена</button>
+                </div>
+            </div>
         </div>
     </div>
     <script src="js/app.js"></script>
